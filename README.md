@@ -1,8 +1,12 @@
-# Data and code: students' ratings of school subjects with the Interactive Visual Metaphors (IVM) tool
+# How Personality and Gender Shape Student Attitudes and Achievement: Using Interactive Visual Metaphors for Assessing Systemic Issues in Middle School Curricula
 
-This package contains the de-identified data, the analysis code and the analysis plan for the article
+Data, code and supplementary material.
 
-> **[AUTHORS TO SUPPLY: authors, year, title, journal, DOI]**
+This repository contains the de-identified data, the analysis code, the analysis plan and the Supplementary Material for the article
+
+> Kundrát, J., Rečka, K., & Hiris, E. (2026). *How personality and gender shape student attitudes and achievement: Using Interactive Visual Metaphors for assessing systemic issues in middle school curricula* [Manuscript submitted for publication]. Department of Psychology, Faculty of Arts, University of Ostrava.
+
+The journal reference and the DOI will be added when the article is published.
 
 With it you can check every number, table and figure of the article, either from the posterior summaries that are bundled here (one to two minutes) or by estimating the models again (several hours).
 
@@ -133,6 +137,6 @@ Class labels and school names in these files were replaced by the codes of the d
 
 ## Licence and contact
 
-**[AUTHORS TO SUPPLY: licence, for example CC BY 4.0 for the data and MIT for the code]**
+A licence has not been chosen yet; it will be added to this repository.
 
-**[AUTHORS TO SUPPLY: contact]**
+Questions about the data or the code can be asked through the issue tracker of this repository.

@@ -1,6 +1,12 @@
 ---
 title: "Supplementary Material"
-subtitle: "[AUTHORS TO SUPPLY: article title and authors]"
+subtitle: "How Personality and Gender Shape Student Attitudes and Achievement: Using Interactive Visual Metaphors for Assessing Systemic Issues in Middle School Curricula"
+author:
+  - name: "Josef Kundrát, Karel Rečka, and Erik Hiris"
+    affiliation: "Department of Psychology, Faculty of Arts, University of Ostrava"
+language:
+  title-block-author-single: "Authors"
+  title-block-affiliation-single: "Affiliation"
 lang: en
 format:
   html:
