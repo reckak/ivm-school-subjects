@@ -1,0 +1,32 @@
+{
+  "title": "Data, code and supplementary material for: How Personality and Gender Shape Student Attitudes and Achievement: Using Interactive Visual Metaphors for Assessing Systemic Issues in Middle School Curricula",
+  "upload_type": "dataset",
+  "description": "<p>De-identified data, analysis code, analysis plan and Supplementary Material for the article \"How Personality and Gender Shape Student Attitudes and Achievement: Using Interactive Visual Metaphors for Assessing Systemic Issues in Middle School Curricula\" (manuscript submitted for publication).</p><p>Three hundred students in Grades 6 to 9 of three Czech lower-secondary schools rated each of their school subjects with the Interactive Visual Metaphors (IVM) software on four dimensions: liking, importance, relationship with the teacher and difficulty. The data also contain the students' Big Five scale scores and their course grades. The analysis relates the four ratings and the course grades to gender, grade level and the Big Five traits with cross-classified Bayesian multilevel models.</p><p>Contents: the analytic sample (one row per student and subject; 3,458 rows) with a codebook; R scripts that prepare the data, estimate the models and produce all tables and figures; posterior summaries of all models, so that the tables and figures can be reproduced without estimating the models again; the analysis plan with its dated amendments; and the Supplementary Material of the article as HTML and PDF. See README.md for instructions.</p><p>Licence: data, documentation and Supplementary Material under CC BY 4.0; code under the MIT License (see LICENSE.md).</p>",
+  "creators": [
+    {
+      "name": "Kundrát, Josef",
+      "affiliation": "Department of Psychology, Faculty of Arts, University of Ostrava"
+    },
+    {
+      "name": "Rečka, Karel",
+      "affiliation": "Department of Psychology, Faculty of Arts, University of Ostrava"
+    },
+    {
+      "name": "Hiris, Erik",
+      "affiliation": "Department of Psychology, Faculty of Arts, University of Ostrava"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "keywords": [
+    "Interactive Visual Metaphors",
+    "school subjects",
+    "student attitudes",
+    "course grades",
+    "Big Five",
+    "gender differences",
+    "middle school",
+    "Bayesian multilevel models"
+  ]
+}

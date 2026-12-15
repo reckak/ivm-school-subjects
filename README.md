@@ -36,6 +36,7 @@ supplement/
   supplement.pdf       the same as PDF
 analysis_spec.md       analysis plan with its dated amendments
 session_info.txt       R and package versions
+LICENSE.md             licences (CC BY 4.0 for data and documents, MIT for code)
 ```
 
 The scripts create three more folders when they run: `derived/` (analysis variables), `models/` (fitted models) and `output/` (tables, figures, Word document, PDF).
@@ -137,6 +138,6 @@ Class labels and school names in these files were replaced by the codes of the d
 
 ## Licence and contact
 
-A licence has not been chosen yet; it will be added to this repository.
+The data, the documentation and the Supplementary Material are licensed under CC BY 4.0, and the code in `R/` under the MIT License; see `LICENSE.md`.
 
 Questions about the data or the code can be asked through the issue tracker of this repository.
