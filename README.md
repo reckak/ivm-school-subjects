@@ -6,7 +6,13 @@ This repository contains the de-identified data, the analysis code, the analysis
 
 > Kundrát, J., Rečka, K., & Hiris, E. (2026). *How personality and gender shape student attitudes and achievement: Using Interactive Visual Metaphors for assessing systemic issues in middle school curricula* [Manuscript submitted for publication]. Department of Psychology, Faculty of Arts, University of Ostrava.
 
-The journal reference and the DOI will be added when the article is published.
+The journal reference and the DOI of the article will be added when the article is published.
+
+The repository is archived at Zenodo. To cite the data, the code or the Supplementary Material, please use
+
+> Kundrát, J., Rečka, K., & Hiris, E. (2026). *Data, code and supplementary material for: How personality and gender shape student attitudes and achievement: Using Interactive Visual Metaphors for assessing systemic issues in middle school curricula* [Data set]. Zenodo. <https://doi.org/10.5281/zenodo.25217693>
+
+This DOI always points to the latest archived version.
 
 With it you can check every number, table and figure of the article, either from the posterior summaries that are bundled here (one to two minutes) or by estimating the models again (several hours).
 
