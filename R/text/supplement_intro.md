@@ -1,0 +1,5 @@
+This supplement contains the tables and figures that the article refers to as Supplementary Tables S1 to S13 and Supplementary Figures S1 to S6, followed by the list of amendments to the analysis specification. [Use the list of contents to move between them. Wide tables can be scrolled sideways, and the data of every table can be downloaded as a CSV file with the link below the table.]{.screen-only}
+
+Unless a note says otherwise, estimates are posterior medians with 95% highest posterior density intervals (HPDI). Coefficients for the four ratings are in points of the 1–5 scale, and coefficients for course grades are on the latent probit scale. For the average effects, a result is called *supported* when its 95% HPDI excludes zero and BF~10~ > 3, *evidence for no effect* when BF~10~ < 1/3, and *inconclusive* in all other cases. The three schools are referred to as Schools A, B, and C.
+
+The de-identified data, the analysis code, and the full analysis specification are available at **[AUTHORS TO SUPPLY: link to the repository]**.

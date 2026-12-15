@@ -1,0 +1,165 @@
+---
+title: "Supplementary Material"
+subtitle: "[AUTHORS TO SUPPLY: article title and authors]"
+lang: en
+format:
+  html:
+    embed-resources: true
+    toc: true
+    toc-location: left
+    toc-depth: 2
+    toc-title: "Contents"
+    toc-expand: true
+    number-sections: false
+    theme: default
+    css: supplement.css
+    anchor-sections: false
+    smooth-scroll: false
+    page-layout: article
+    grid:
+      sidebar-width: 290px
+      body-width: 1100px
+      margin-width: 40px
+      gutter-width: 2rem
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{=comment}
+HOW TO USE THIS FILE
+- Render from the package root, after R/03_outputs.R:
+    quarto render R/supplement.qmd
+  Writes R/supplement.html; R/08_supplement_pdf.R prints it to output/supplement.pdf.
+- All tables come from the registry built by R/04_manuscript_tables.R (sourced here in build-only mode,
+  so the Word document is not rewritten); the table HTML is printed from the same flextable objects as the
+  Word tables. Figures are the SVG files written by R/03_outputs.R to output/figures/.
+- The text of the Introduction and of the Amendments is read from the two markdown files named below.
+- Paths: the lines in the chunk "paths" are the only paths in this file (one per line).
+```
+
+```{r paths}
+root_dir <- ".."                                         # package root, relative to the folder of this file
+table_script <- "R/04_manuscript_tables.R"                # builds the table registry (relative to root_dir)
+figure_dir <- "output/figures"                            # SVG files of the figures (relative to root_dir)
+intro_file <- "R/text/supplement_intro.md"                # text of the Introduction (relative to root_dir)
+amendments_file <- "R/text/supplement_amendments.md"         # text of the Amendments (relative to root_dir)
+knitr::opts_knit$set(root.dir = normalizePath(root_dir))
+```
+
+```{r setup}
+suppressPackageStartupMessages({ library(flextable); library(htmltools) })
+options(tables.build_only = TRUE)
+reg_env <- new.env()
+sys.source(table_script, envir = reg_env, keep.source = FALSE)
+registry <- reg_env$registry
+figures <- reg_env$figures
+supp_tables <- Filter(function(x) x$part == "supplement", registry)
+supp_figures <- Filter(function(x) x$part == "supplement", figures)
+
+# Short forms of the titles for the headings in the contents (the full APA title is printed below them)
+short_titles <- c(
+  "Table S1" = "Descriptive Statistics by Subject",
+  "Table S2" = "Convergence Diagnostics",
+  "Table S3" = "Grades and the Components of the Ratings",
+  "Table S4" = "Gender Differences by School and Subject",
+  "Table S5" = "Sensitivity Analyses",
+  "Table S6" = "Bayes Factors Under Three Priors",
+  "Table S7" = "Ratings at the Starting Value of a Control",
+  "Table S8" = "Predictors of Leaving a Control Unmoved",
+  "Table S9" = "Validity Model Without Starting Values",
+  "Table S10" = "Standard Deviations: Posterior and Prior",
+  "Table S11" = "Course Grades: Two Priors, Probability Scale",
+  "Table S12" = "Students by Subject, School, and Grade",
+  "Table S13" = "Submitted Versus Revised Analysis",
+  "Figure S1" = "SDs of the Slopes: Posterior and Prior",
+  "Figure S2" = "Posterior Predictive Check: Course Grades",
+  "Figure S3" = "Posterior Predictive Check: Liking",
+  "Figure S4" = "Posterior Predictive Check: Teacher Relationship",
+  "Figure S5" = "Posterior Predictive Check: Importance",
+  "Figure S6" = "Posterior Predictive Check: Difficulty")
+short_title <- function(x) if (!is.na(short_titles[x$number])) short_titles[[x$number]] else x$title
+item_id <- function(number) tolower(gsub("[^A-Za-z0-9]+", "-", number))
+
+# Minimal markup of the registry (*italic*, ^superscript^, ~subscript~) -> HTML
+md_html <- function(s) {
+  seg <- reg_env$parse_md(s)
+  txt <- htmlEscape(seg$txt)
+  tag <- c(plain = "", italic = "em", sup = "sup", sub = "sub")[seg$type]
+  paste0(ifelse(nzchar(tag), paste0("<", tag, ">", txt, "</", tag, ">"), txt), collapse = "")
+}
+# HTML of the flextable used for Word: same object; only the layout changes from the fixed Word column
+# widths to automatic widths (the browser fits the columns to the content and the screen; numbers do not
+# wrap, see supplement.css; tables wider than the column scroll sideways)
+ft_html <- function(ft) {
+  ft <- set_table_properties(ft, layout = "autofit", width = 0)
+  as.character(htmltools_value(ft, ft.shadow = FALSE, ft.align = "left"))
+}
+# CSV (UTF-8 with byte-order mark, all fields quoted) as a data URI
+csv_uri <- function(d) {
+  q <- function(x) paste0('"', gsub('"', '""', x, fixed = TRUE), '"')
+  lines <- c(paste(q(names(d)), collapse = ","), apply(d, 1, function(r) paste(q(r), collapse = ",")))
+  txt <- paste0("﻿", paste(lines, collapse = "\r\n"), "\r\n")
+  paste0("data:text/csv;charset=utf-8;base64,", base64enc::base64encode(charToRaw(enc2utf8(txt))))
+}
+svg_uri <- function(file) paste0("data:image/svg+xml;base64,", base64enc::base64encode(file))
+raw_html <- function(...) cat("\n```{=html}\n", ..., "\n```\n\n", sep = "")
+# text file (pandoc markdown) or a placeholder
+include_md <- function(file, placeholder) {
+  if (file.exists(file)) cat(readLines(file, encoding = "UTF-8", warn = FALSE), sep = "\n") else cat(placeholder, "\n")
+  cat("\n\n")
+}
+```
+
+# Introduction
+
+```{r intro, results='asis'}
+include_md(intro_file, "INTRO_PLACEHOLDER")
+```
+
+# Supplementary Tables
+
+```{r tables, results='asis'}
+for (x in supp_tables) {
+  id <- item_id(x$number)
+  cat("\n## ", x$number, ". ", short_title(x), " {#", id, "}\n\n", sep = "")
+  raw_html(
+    '<div class="apa-item apa-table orient-', x$orient, '">\n',
+    '<p class="apa-number">', htmlEscape(x$number), '</p>\n',
+    '<p class="apa-title"><em>', md_html(x$title), '</em></p>\n',
+    '<div class="table-scroll" role="region" tabindex="0" aria-label="', htmlEscape(x$number), '">',
+    ft_html(x$ft), '</div>\n',
+    '<div class="apa-notes">', paste0('<p>', vapply(x$notes, md_html, ""), '</p>', collapse = "\n"), '</div>\n',
+    '<p class="csv-link"><a download="', gsub("-", "_", id), '.csv" href="', csv_uri(x$data$csv), '">Download data (CSV)</a></p>\n',
+    '</div>')
+}
+```
+
+# Supplementary Figures
+
+```{r figures, results='asis'}
+for (x in supp_figures) {
+  id <- item_id(x$number)
+  file <- file.path(figure_dir, paste0(x$name, ".svg"))
+  cat("\n## ", x$number, ". ", short_title(x), " {#", id, "}\n\n", sep = "")
+  img <- if (file.exists(file)) {
+    paste0('<img class="apa-figure-img" src="', svg_uri(file), '" alt="', htmlEscape(paste0(x$number, ". ", x$title), TRUE), '">')
+  } else {
+    paste0('<p class="missing">[Figure file ', htmlEscape(basename(file)), ' not found: run R/03_outputs.R.]</p>')
+  }
+  raw_html(
+    '<div class="apa-item apa-figure">\n',
+    '<p class="apa-number">', htmlEscape(x$number), '</p>\n',
+    '<p class="apa-title"><em>', md_html(x$title), '</em></p>\n',
+    '<div class="figure-box">', img, '</div>\n',
+    '<div class="apa-notes"><p>', md_html(x$note), '</p></div>\n',
+    '</div>')
+}
+```
+
+# Amendments to the Analysis Specification {#amendments}
+
+```{r amendments, results='asis'}
+include_md(amendments_file, "AMENDMENTS_PLACEHOLDER")
+```

@@ -1,0 +1,17 @@
+variable,label,type,values_or_range,missing,notes
+student,Student (public code),character,S001 ... S300 (300 values),0,Random code assigned for this dataset; not related to any original identifier or to the order of the original records.
+school,School,character,"A, B, C",0,Three Czech lower-secondary schools; labels A-C ordered by the number of students in the analytic sample.
+class,Class (public code),character,C01 ... C23 (23 values),0,Random code assigned for this dataset; classes are nested in schools and grade levels.
+grade_level,Grade level (school year),integer,6-9,0,Grades 6-9 of Czech lower-secondary school.
+gender,Gender,character,"boy, girl",0,
+bfi_ext,"Big Five: Extraversion, scale score",numeric,1.2 to 4.9,0,"Mean of the IPIP items of the scale, 1-5. Students with more than 3 of the 50 items missing are not in the analytic sample."
+bfi_agr,"Big Five: Agreeableness, scale score",numeric,2 to 5,0,As bfi_ext.
+bfi_con,"Big Five: Conscientiousness, scale score",numeric,1.6 to 4.7,0,As bfi_ext.
+bfi_est,"Big Five: Emotional stability, scale score",numeric,1 to 4.8,0,As bfi_ext.
+bfi_int,"Big Five: Intellect, scale score",numeric,2 to 4.7,0,As bfi_ext.
+subject,School subject,character,"Czech, Eng, Hist, Civ, Geo, Math, NatSci, Phys, Mus, Art, PE, ICT, Chem",0,Czech = Czech language; Eng = English; Hist = History; Civ = Civic education; Geo = Geography; Math = Mathematics; NatSci = Natural sciences; Phys = Physics; Mus = Music; Art = Art; PE = Physical education; ICT = Information and computer technology; Chem = Chemistry
+grade,Course grade in the subject,integer,1-5,0,Czech grading scale: 1 = best (excellent) to 5 = worst (fail).
+distance,IVM rating: distance of the subject from the student (raw software value),numeric,0 to 1,0,0-1 as stored by the software; smaller distance = higher liking. liking = 6 - (4 * distance + 1). Starting value of the control: 0.
+size,IVM rating: size of the subject (raw software value),numeric,0 to 1,0,"0-1 as stored by the software; importance = 4 * sqrt(size) + 1, set to missing for students whose size does not vary across subjects. Starting value of the control: 0.189."
+temperature,IVM rating: temperature of the subject (raw software value),numeric,0 to 1,0,0-1 as stored by the software; teacher relationship = 4 * temperature + 1. Starting value of the control: 0.5.
+weight,IVM rating: weight of the subject (raw software value),numeric,0 to 1,0,0-1 as stored by the software; difficulty = 4 * weight + 1. Starting value of the control: 0.5.

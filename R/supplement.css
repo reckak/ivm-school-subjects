@@ -1,0 +1,146 @@
+/* Styles for R/supplement.qmd (Supplementary Material, APA 7 tables and figures)
+   - .apa-item          one table or figure: number (bold), title (italic), table/figure, notes
+   - .table-scroll      wrapper of a table: scrolls sideways when the table is wider than the column;
+                        the first column stays visible (sticky)
+   - .orient-landscape  table printed on a landscape page (named page "wide")
+   The h2 heading of each item is only used for the contents (it is hidden on the page, because the
+   APA number and title below it say the same). */
+
+:root {
+  --supp-serif: "Times New Roman", Times, "Liberation Serif", Georgia, serif;
+  --supp-accent: #08306B;
+}
+
+/* the page itself never scrolls sideways ("clip", not "hidden": hidden would break the sticky contents) */
+body { overflow-x: clip; }
+body { font-family: var(--supp-serif); font-size: 17px; line-height: 1.5; color: #111; }
+main, #quarto-document-content { min-width: 0; }
+
+/* Title block */
+#title-block-header .title { font-weight: 700; color: var(--supp-accent); }
+#title-block-header .subtitle { font-size: 1.15rem; color: #444; font-style: italic; }
+
+/* Sections */
+h1 { font-size: 1.7rem; font-weight: 700; margin-top: 2.6rem; color: var(--supp-accent);
+     border-bottom: 2px solid #08519C; padding-bottom: .3rem; }
+#introduction h1, #title-block-header + section h1 { margin-top: 1.2rem; }
+h2, h3 { color: var(--supp-accent); }
+
+/* Hidden item headings (kept for the contents and as link targets) */
+#supplementary-tables section.level2 > h2,
+#supplementary-figures section.level2 > h2 {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+#supplementary-tables section.level2,
+#supplementary-figures section.level2 { position: relative; padding-top: 1.2rem; margin-top: 1.6rem;
+                                         border-top: 1px solid #e3e3e3; }
+#supplementary-tables section.level2:first-of-type,
+#supplementary-figures section.level2:first-of-type { border-top: none; }
+
+/* Contents (left sidebar) */
+#TOC, nav#TOC, #quarto-sidebar-toc-left { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+#TOC .toc-actions, #TOC h2#toc-title { font-size: .95rem; font-weight: 700; }
+#TOC ul li a.nav-link { font-size: .84rem; line-height: 1.25; padding-top: .14rem; padding-bottom: .14rem; }
+#TOC > ul > li > a.nav-link { font-weight: 700; margin-top: .45rem; }
+
+/* APA number, title, notes */
+.apa-item { margin: 0 0 1.5rem 0; }
+.apa-number { font-weight: 700; margin: 0 0 .9rem 0; }
+.apa-title { margin: 0 0 .9rem 0; }
+.apa-title em { font-style: italic; }
+.apa-notes { font-size: .9rem; line-height: 1.45; margin-top: .55rem; }
+.apa-notes p { margin: 0 0 .3rem 0; }
+.apa-notes sup, .apa-notes sub { font-size: 70%; }
+.csv-link { margin: .4rem 0 0 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; font-size: .82rem; }
+.csv-link a { color: #08519C; text-decoration: none; border: 1px solid #c6d4e6; border-radius: 3px;
+              padding: .12rem .5rem; background: #f3f7fb; }
+.csv-link a:hover { background: #e3edf8; }
+.csv-link a::before { content: "\2193\00a0"; }
+
+/* Tables: the flextable HTML (horizontal rules only, no shading) inside a scroll wrapper */
+.table-scroll { max-width: 100%; overflow-x: auto; overflow-y: visible; -webkit-overflow-scrolling: touch; }
+.table-scroll:focus-visible { outline: 2px solid #08519C; outline-offset: 2px; }
+.table-scroll .tabwid { margin: 0; }
+.table-scroll table {
+  border-collapse: separate !important; border-spacing: 0 !important;   /* borders move with sticky cells */
+  margin: 0 !important; background: #fff; font-family: var(--supp-serif);
+}
+.table-scroll table span { font-family: var(--supp-serif) !important; }
+.table-scroll table p { margin: 0; }
+/* every rule is drawn as the bottom border of the cell above it, except the rule at the top of the table */
+.table-scroll table td, .table-scroll table thead tr:not(:first-child) th { border-top-width: 0 !important; }
+.table-scroll table td, .table-scroll table th { background-color: #fff !important;
+  border-left: none !important; border-right: none !important; }   /* no vertical rules (also avoids notches at rule ends) */
+/* column widths: numbers never wrap; the first column wraps within a moderate width */
+.table-scroll table td:not(:first-child) { white-space: nowrap; }
+.table-scroll table tbody td:first-child:not([colspan]) p { min-width: 9em; max-width: 17em; }
+.table-scroll table tbody td[colspan] { white-space: normal; }
+.table-scroll table th { white-space: normal; }
+.table-scroll table thead tr:last-child th:not(:first-child) p { min-width: 4.5em; }
+/* sticky first column */
+.table-scroll table tr > :first-child { position: sticky; left: 0; z-index: 1; }
+.table-scroll table tbody tr > td:first-child:not([colspan]) { box-shadow: inset -1px 0 0 #eee; }
+/* group-label rows span the whole table: the label itself stays visible while scrolling */
+.table-scroll table tbody tr > td[colspan]:first-child { position: static; }
+.table-scroll table tbody td[colspan] p { display: inline-block; position: sticky; left: 0; }
+
+/* Narrow screens: the contents move above the text instead of taking a third of the width */
+@media screen and (max-width: 991.98px) {
+  #quarto-content.page-columns { display: block !important; }
+  #quarto-sidebar-toc-left, #quarto-sidebar { position: static !important; max-height: none !important; height: auto !important;
+    width: auto !important; overflow: visible !important; border-bottom: 1px solid #ddd; margin: 0 1rem 1rem 1rem; }
+  #quarto-margin-sidebar { display: none; }
+  main.content, #quarto-document-content { padding: 0 1rem; }
+}
+
+/* Figures */
+.figure-box { width: 100%; }
+.apa-figure-img { display: block; width: 100%; max-width: 100%; height: auto; }
+.missing { color: #a50f15; font-style: italic; }
+
+/* Amendments table (pandoc pipe table) */
+#amendments table { font-size: .9rem; }
+#amendments table th, #amendments table td { vertical-align: top; }
+
+/* =================================== Print ======================================= */
+@page { size: A4 portrait; margin: 14mm 12mm 14mm 12mm; }
+@page wide { size: A4 landscape; margin: 12mm 12mm 12mm 12mm; }
+
+@media print {
+  html, body { overflow: visible !important; }
+  body { font-size: 11pt; line-height: 1.35; }
+  #quarto-sidebar, #quarto-margin-sidebar, #quarto-sidebar-toc-left, nav#TOC, #TOC,
+  .csv-link, #quarto-back-to-top, .quarto-alternate-formats, #quarto-header, .sidebar { display: none !important; }
+  #quarto-content, main, #quarto-document-content, .page-columns, .page-layout-article {
+    display: block !important; width: auto !important; max-width: none !important; margin: 0 !important; padding: 0 !important;
+  }
+  main > *, #quarto-document-content > * { grid-column: auto !important; }
+  h1 { margin-top: 0; }
+  .screen-only { display: none !important; }
+  /* a part heading stays on the page of its first item, also when that page is landscape */
+  section.level1 > h1:has(+ section.level2 .orient-landscape) { page: wide; }
+  section.level1 { break-before: page; }
+  #introduction { break-before: auto; }
+  /* every table and figure on a new page */
+  #supplementary-tables section.level2,
+  #supplementary-figures section.level2 { break-before: page; border-top: none; margin-top: 0; padding-top: 0; }
+  #supplementary-tables > h1 + section.level2,
+  #supplementary-figures > h1 + section.level2 { break-before: auto; }
+  /* landscape tables on landscape pages */
+  section.level2:has(.orient-landscape) { page: wide; break-before: page; }
+  .apa-number, .apa-title { break-after: avoid; page-break-after: avoid; }
+  .apa-notes { break-before: avoid; page-break-before: avoid; }
+  .apa-notes p { break-inside: avoid; }
+  .figure-box, .apa-figure-img { break-inside: avoid; }
+  .apa-figure .apa-figure-img { max-height: 205mm; width: auto; max-width: 100%; margin: 0 auto; }
+  .table-scroll { overflow: visible !important; max-width: none !important; }
+  .table-scroll table tr > :first-child { position: static !important; }
+  .table-scroll table { border-collapse: collapse !important; }   /* continuous rules on paper */
+  .table-scroll table td, .table-scroll table th { box-shadow: none !important; background: transparent !important; }
+  .table-scroll table tbody td[colspan] p { position: static; }
+  .table-scroll table thead { display: table-header-group; }
+  .table-scroll table tr { break-inside: avoid; page-break-inside: avoid; }
+  .apa-notes { font-size: 9pt; }
+  a { color: inherit; text-decoration: none; }
+}

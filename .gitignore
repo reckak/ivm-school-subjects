@@ -1,0 +1,12 @@
+# created by the scripts
+/derived/
+/models/
+/output/
+/R/supplement.html
+/R/supplement_files/
+
+# R and editor files
+.Rhistory
+.RData
+.Rproj.user/
+.quarto/
